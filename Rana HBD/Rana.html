@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عيد ميلاد رنون 🎉</title>
+    <style>
+      /* استدعاء خطوط واضحة جداً وشيك */
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Pacifico&display=swap");
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #050510; /* لون ليلي داكن جداً */
+        overflow: hidden;
+        font-family: "Cairo", sans-serif;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* شاشة البداية */
+      #start-screen {
+        position: absolute;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, #1a0b2e, #050510);
+        transition: opacity 1s ease;
+      }
+
+      .start-btn {
+        background: transparent;
+        border: 2px solid #ff00de;
+        color: #ff00de;
+        padding: 15px 40px;
+        font-size: 22px;
+        font-family: "Cairo", sans-serif;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255, 0, 222, 0.4);
+        transition: all 0.4s;
+        animation: pulse 1.5s infinite;
+      }
+
+      .start-btn:hover {
+        background: #ff00de;
+        color: #fff;
+        box-shadow: 0 0 40px rgba(255, 0, 222, 0.8);
+        transform: scale(1.05);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 20px rgba(255, 0, 222, 0.4);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 30px rgba(255, 0, 222, 0.7);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 20px rgba(255, 0, 222, 0.4);
+        }
+      }
+
+      /* كانفاس الألعاب النارية في الخلفية */
+      #fireworksCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1; /* ورا كل حاجة */
+      }
+
+      /* ---------------- حاوية الرسم والرسالة ---------------- */
+      #content-wrapper {
+        position: relative;
+        z-index: 10; /* فوق الألعاب النارية */
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 95%;
+        max-width: 700px;
+      }
+
+      /* إعدادات رسم الكيكة */
+      .svg-container {
+        width: 180px;
+        height: 180px;
+        margin-bottom: 20px;
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+      }
+
+      .draw-path {
+        fill: transparent;
+        stroke-dasharray: 400;
+        stroke-dashoffset: 400;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .start-draw .draw-path {
+        animation: drawLine 2s forwards ease-in-out;
+      }
+      @keyframes drawLine {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      /* توقيت الرسم */
+      .delay-1 {
+        animation-delay: 0.2s !important;
+        stroke: #a18cd1;
+      }
+      .delay-2 {
+        animation-delay: 1.5s !important;
+        stroke: #ff9a9e;
+      }
+      .delay-3 {
+        animation-delay: 2.8s !important;
+        stroke: #fecfef;
+      }
+      .delay-4 {
+        animation-delay: 4s !important;
+        stroke: #ffffff;
+      }
+      .delay-5 {
+        animation-delay: 5s !important;
+        stroke: #ffdd00;
+      }
+
+      /* تلوين الكيكة */
+      .fill-colors .delay-1 {
+        fill: #a18cd1;
+        transition: fill 1s ease;
+      }
+      .fill-colors .delay-2 {
+        fill: #ff9a9e;
+        transition: fill 1s ease;
+      }
+      .fill-colors .delay-3 {
+        fill: #fecfef;
+        transition: fill 1s ease;
+      }
+      .fill-colors .delay-4 {
+        fill: #ffffff;
+        transition: fill 1s ease;
+      }
+      .fill-colors .delay-5 {
+        fill: #ffdd00;
+        filter: drop-shadow(0 0 15px #ffdd00);
+        transition: fill 1s ease;
+      }
+
+      /* ---------------- نصوص الرسالة ---------------- */
+      .english-name {
+        font-family: "Pacifico", cursive;
+        font-size: 55px;
+        color: #fff;
+        margin: 0 0 15px 0;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 1.5s ease;
+        text-shadow:
+          0 0 10px #ff00de,
+          0 0 20px #ff00de,
+          0 0 40px #ff00de;
+      }
+
+      .english-name.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* إعدادات الخط العربي بدون باك جراوند */
+      .typewriter-text {
+        font-family: "Cairo", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 2; /* مسافة مريحة بين السطور */
+        color: #ffffff;
+        /* ظل أسود قوي عشان الكلام يبقى مقروء جداً فوق الألوان اللي بتفرقع */
+        text-shadow:
+          2px 2px 5px rgba(0, 0, 0, 1),
+          -2px -2px 5px rgba(0, 0, 0, 1),
+          0 0 15px rgba(0, 0, 0, 0.9),
+          0 0 25px rgba(0, 0, 0, 0.8);
+        padding: 10px;
+        min-height: 150px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ملف الأغنية (تأكد من وجود ملف music.mp3 في نفس المجلد) -->
+    <audio id="bdayMusic" loop>
+      <source src="Happy_Birth.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- شاشة البداية -->
+    <div id="start-screen">
+      <button class="start-btn" onclick="startMagic()">
+        شغلي المفاجأة يا رنون ✨
+      </button>
+    </div>
+
+    <!-- كانفاس الألعاب النارية (الخلفية) -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- محتوى الرسم والرسالة -->
+    <div id="content-wrapper">
+      <!-- رسمة الكيكة -->
+      <div class="svg-container" id="svgBox">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <path
+            class="draw-path delay-1"
+            stroke-width="2"
+            d="M 10 90 Q 50 100 90 90"
+          />
+          <path
+            class="draw-path delay-2"
+            stroke-width="2.5"
+            d="M 20 90 L 20 60 Q 50 50 80 60 L 80 90 Z"
+          />
+          <path
+            class="draw-path delay-3"
+            stroke-width="2.5"
+            d="M 30 60 L 30 35 Q 50 25 70 35 L 70 60 Z"
+          />
+          <path
+            class="draw-path delay-4"
+            stroke-width="2"
+            d="M 46 35 L 46 15 L 54 15 L 54 35 Z"
+          />
+          <path
+            class="draw-path delay-5"
+            stroke-width="1.5"
+            d="M 50 3 C 55 8 55 13 50 15 C 45 13 45 8 50 3 Z"
+          />
+        </svg>
+      </div>
+
+      <!-- الاسم والرسالة -->
+      <h1 class="english-name" id="nameTitle">Happy Birthday Ranon</h1>
+      <div class="typewriter-text" id="textContainer"></div>
+    </div>
+
+    <script>
+      // الرسالة المعبرة والعميقة (صداقة ودعوات صادقة)
+      const messageText = `كل سنة وأنتي طيبة يا أجمل وأغلى رنون 🎉\nفي يوم ميلادك حبيت أقولك إنك بجد من أنقى الناس اللي عرفتها في حياتي ✨\nيا رب السنة دي تكون بداية لأيام كلها جبر خاطر، وراحة بال، ونجاح ملوش حدود.\nبتمنالك سعادة تملى قلبك، وضحكة تفضل دايماً منورة وشك..\nربنا يديمك نعمة وسند، وعقبال سنين جاية كتير كلها خير وفرحة 🎂`;
+
+      let i = 0;
+      const textContainer = document.getElementById("textContainer");
+
+      function startMagic() {
+        // 1. محاولة تشغيل الأغنية
+        try {
+          const music = document.getElementById("bdayMusic");
+          music.volume = 0.7;
+          let playPromise = music.play();
+          if (playPromise !== undefined) {
+            playPromise.catch((error) => {
+              console.log("برجاء التفاعل مع الصفحة لتشغيل الصوت");
+            });
+          }
+        } catch (e) {}
+
+        // 2. إخفاء شاشة البداية
+        const startScreen = document.getElementById("start-screen");
+        startScreen.style.opacity = "0";
+
+        setTimeout(() => {
+          startScreen.style.display = "none";
+
+          // 3. تشغيل الألعاب النارية في الخلفية
+          startFireworks();
+
+          // 4. إظهار المحتوى وبدء الرسم
+          const content = document.getElementById("content-wrapper");
+          const svgBox = document.getElementById("svgBox");
+          content.style.display = "flex";
+
+          // تفعيل أنيميشن الخطوط للكيكة
+          setTimeout(() => {
+            svgBox.classList.add("start-draw");
+          }, 100);
+
+          // 5. تلوين الكيكة وبدء الرسالة بعد 6 ثواني (لما الرسم يخلص)
+          setTimeout(() => {
+            svgBox.classList.add("fill-colors"); // الكيكة تتلون
+
+            // ظهور الاسم المضيء
+            document.getElementById("nameTitle").classList.add("show");
+
+            // بدء كتابة الرسالة حرف بحرف
+            setTimeout(typeWriter, 1500);
+          }, 6500);
+        }, 800);
+      }
+
+      // تأثير الكتابة المنظمة
+      function typeWriter() {
+        if (i < messageText.length) {
+          if (messageText.charAt(i) === "\n") {
+            textContainer.innerHTML += "<br>";
+          } else {
+            textContainer.innerHTML += messageText.charAt(i);
+          }
+          i++;
+          setTimeout(typeWriter, 60); // سرعة الكتابة
+        }
+      }
+
+      // ==========================================
+      // كود الألعاب النارية (الخلفية)
+      // ==========================================
+      function startFireworks() {
+        const canvas = document.getElementById("fireworksCanvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener("resize", () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        });
+
+        const fireworks = [];
+        const particles = [];
+        const colors = ["#ff00de", "#00ffff", "#ffea00", "#ff0044", "#7000ff"];
+
+        class Firework {
+          constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = canvas.height;
+            this.targetY = Math.random() * (canvas.height / 2);
+            this.speed = Math.random() * 3 + 3;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.radius = 2.5;
+            this.exploded = false;
+          }
+          update() {
+            this.y -= this.speed;
+            if (this.y <= this.targetY) {
+              this.exploded = true;
+              this.explode();
+            }
+          }
+          draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+          }
+          explode() {
+            for (let i = 0; i < 40; i++) {
+              particles.push(new Particle(this.x, this.y, this.color));
+            }
+          }
+        }
+
+        class Particle {
+          constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.color = color;
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 4 + 1;
+            this.vx = Math.cos(angle) * velocity;
+            this.vy = Math.sin(angle) * velocity;
+            this.alpha = 1;
+            this.decay = Math.random() * 0.02 + 0.015;
+          }
+          update() {
+            this.vx *= 0.98;
+            this.vy *= 0.98;
+            this.vy += 0.05;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.alpha -= this.decay;
+          }
+          draw() {
+            ctx.globalAlpha = this.alpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        function animate() {
+          requestAnimationFrame(animate);
+          ctx.fillStyle = "rgba(5, 5, 16, 0.2)"; // تأثير الذيل وراء الألعاب
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          if (Math.random() < 0.06) fireworks.push(new Firework());
+
+          for (let i = fireworks.length - 1; i >= 0; i--) {
+            fireworks[i].update();
+            fireworks[i].draw();
+            if (fireworks[i].exploded) fireworks.splice(i, 1);
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            particles[i].update();
+            particles[i].draw();
+            if (particles[i].alpha <= 0) particles.splice(i, 1);
+          }
+        }
+        animate();
+      }
+    </script>
+  </body>
+</html>
